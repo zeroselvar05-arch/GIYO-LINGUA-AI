@@ -1,3 +1,13 @@
 <resources>
     <string name="app_name">GIYO LINGUA AI</string>
+    <string name="onboarding_native_title">What is your native language?</string>
+    <string name="onboarding_target_title">What do you want to learn?</string>
+    <string name="onboarding_explanation">GIYO teaches you with explanations in YOUR language.</string>
+    <string name="onboarding_fallback">If yours isn't listed yet, English works as a fallback.</string>
+    <string name="onboarding_same_language">Learning and native language are the same — pick a different one to study if you can.</string>
+    <string name="onboarding_target_explanation">You'll study %1$s with %2$s explanations.</string>
+    <string name="action_next">Next</string>
+    <string name="action_start_learning">Start learning</string>
+    <string name="action_skip">Skip</string>
+    <string name="action_back">Back</string>
 </resources>
