@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">GIYO LINGUA AI</string>
+    <string name="onboarding_native_title">ما لغتك الأم؟</string>
+    <string name="onboarding_target_title">ما اللغة التي تريد تعلمها؟</string>
+    <string name="onboarding_explanation">يساعدك GIYO على التعلم من خلال شروحات بلغتك.</string>
+    <string name="onboarding_fallback">إذا لم تكن لغتك مدرجة بعد، يمكنك استخدام الإنجليزية مؤقتاً.</string>
+    <string name="onboarding_same_language">اختر لغة مختلفة عن لغتك الأم لتتعلمها.</string>
+    <string name="onboarding_target_explanation">ستتعلم %1$s مع شروحات باللغة %2$s.</string>
+    <string name="action_next">التالي</string>
+    <string name="action_start_learning">ابدأ التعلم</string>
+    <string name="action_skip">تخطّي</string>
+    <string name="action_back">رجوع</string>
+</resources>
