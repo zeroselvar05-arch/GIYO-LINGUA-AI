@@ -15,4 +15,26 @@
     <string name="tab_review">المراجعة</string>
     <string name="tab_grammar">القواعد</string>
     <string name="tab_words">الكلمات</string>
+    <string name="home_ai_ready">الذكاء الاصطناعي جاهز</string>
+    <string name="home_get_ai">احصل على الذكاء الاصطناعي</string>
+    <string name="home_profile_languages">الملف الشخصي واللغات</string>
+    <string name="home_best_streak">أفضل سلسلة: %1$d يوماً · %2$d كلمة في المراجعة</string>
+    <string name="home_daily_goal">هدف اليوم</string>
+    <string name="home_offline_ai_title">فعّل الذكاء الاصطناعي دون إنترنت (138–230 MB، مرة واحدة)</string>
+    <string name="home_offline_ai_body">نزّل نموذجاً صغيراً داخل التطبيق — دون مفاتيح API. يمكنه إنشاء أمثلة واختبارات ومحادثات تعليمية.</string>
+    <string name="home_practice_studio">مساحة التدريب</string>
+    <string name="home_quiz_arena">ساحة اختبارات الذكاء الاصطناعي</string>
+    <string name="home_quiz_subtitle">اختبار جديد من 6 أنماط</string>
+    <string name="home_tutor_chat">محادثة مع المدرّس الذكي</string>
+    <string name="home_tutor_subtitle">تدريب على الحوار والتوجيه</string>
+    <string name="home_srs_review">مراجعة التكرار المتباعد</string>
+    <string name="home_words_due">%1$d كلمة حان وقت مراجعتها</string>
+    <string name="home_all_caught_up">أكملت المراجعة ✓</string>
+    <string name="home_dictionary">القاموس</string>
+    <string name="home_word_of_day">كلمة اليوم</string>
+    <string name="home_hear">استمع</string>
+    <string name="home_ai_examples">✨ أمثلة ذكية</string>
+    <string name="home_in_srs">ضمن المراجعة</string>
+    <string name="home_learn_word">+ تعلّم الكلمة</string>
+    <string name="home_study_tip">نصيحة للتعلّم</string>
 </resources>
