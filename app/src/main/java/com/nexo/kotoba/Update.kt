@@ -60,7 +60,7 @@ fun UpdateAvailableDialog(
         title = { Text("🚀 Update available", fontWeight = FontWeight.Bold) },
         text = {
             Column {
-                Text("Kotoba ${info.version} is ready — you're on $currentVersion.")
+                Text("GIYO LINGUA AI ${info.version} is ready — you're on $currentVersion.")
                 if (info.notes.isNotBlank()) {
                     Spacer(Modifier.height(8.dp))
                     Column(
