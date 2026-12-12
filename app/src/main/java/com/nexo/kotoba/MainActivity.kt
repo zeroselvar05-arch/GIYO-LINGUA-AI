@@ -1,6 +1,7 @@
 package com.nexo.kotoba
 
 import android.os.Bundle
+import android.content.res.Configuration
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
@@ -42,12 +43,14 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import java.util.Locale
 
 enum class Screen { HOME, LEARN, REVIEW, GRAMMAR, DICTIONARY }
 
@@ -83,7 +86,14 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             KotobaTheme {
+                val ctx = LocalContext.current
+                val appConfiguration = remember(store.nativeLang) {
+                    Configuration(ctx.resources.configuration).apply {
+                        setLocale(Locale.forLanguageTag(store.nativeLang))
+                    }
+                }
                 CompositionLocalProvider(
+                    LocalConfiguration provides appConfiguration,
                     LocalLayoutDirection provides
                         if (store.nativeLang == "ar") LayoutDirection.Rtl else LayoutDirection.Ltr
                 ) {
@@ -95,7 +105,6 @@ class MainActivity : ComponentActivity() {
                 var showModelManager by remember { mutableStateOf(false) }
                 var quickQuizWords by remember { mutableStateOf<List<Word>?>(null) }
 
-                val ctx = LocalContext.current
                 val clipboard = LocalClipboardManager.current
                 var crashLog by remember { mutableStateOf(CrashReporter.consumeLastCrash(ctx)) }
                 var updateInfo by remember { mutableStateOf<UpdateInfo?>(null) }
