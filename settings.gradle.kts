@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "Kotoba"
+rootProject.name = "GIYO-LINGUA-AI"
 include(":app")
