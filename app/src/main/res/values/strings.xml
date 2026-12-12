@@ -106,4 +106,30 @@
     <string name="grammar_explain">🤖 Explain why</string>
     <string name="grammar_next_question">Next question</string>
     <string name="grammar_results">See results</string>
+
+    <string name="dictionary_title">Dictionary</string>
+    <string name="dictionary_stats">%1$d English · %2$d Japanese · tap any word for AI insights</string>
+    <string name="dictionary_loading_count">Loading 240k+ words…</string>
+    <string name="dictionary_search_hint">Search any word: water, school, 寿司, sushi…</string>
+    <string name="dictionary_filter_all">All</string>
+    <string name="dictionary_filter_course">Course</string>
+    <string name="dictionary_filter_english">English</string>
+    <string name="dictionary_filter_japanese">Japanese</string>
+    <string name="dictionary_loading_full">Loading the full dictionary…</string>
+    <string name="dictionary_empty_hint">Tap any entry to see verb forms, kanji breakdown, real examples &amp; on-device AI explanations. Try:</string>
+    <string name="dictionary_no_matches">No matches for "%1$s" in this filter.</string>
+    <string name="dictionary_results">%1$d results for "%2$s" — tap for examples &amp; AI breakdown</string>
+    <string name="dictionary_slow">🐢 Slow</string>
+    <string name="dictionary_in_srs">In SRS</string>
+    <string name="dictionary_add_srs">+ SRS</string>
+    <string name="dictionary_verb_conjugations">Verb Conjugations</string>
+    <string name="dictionary_irregular">irregular</string>
+    <string name="dictionary_kanji_breakdown">Kanji Breakdown</string>
+    <string name="dictionary_strokes">%1$d strokes</string>
+    <string name="dictionary_ai_deep_dive">✨ AI Deep Dive</string>
+    <string name="dictionary_usage_context">Usage &amp; Context</string>
+    <string name="dictionary_fresh_ai">Fresh AI Insight</string>
+    <string name="dictionary_refresh">Refresh</string>
+    <string name="dictionary_related_collocations">Related &amp; Collocations</string>
+    <string name="dictionary_example_sentences">Example Sentences</string>
 </resources>
