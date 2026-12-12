@@ -50,7 +50,7 @@ fun UpdateAvailableDialog(
                 error = "Couldn't open the installer: ${e.message ?: "unknown error"}"
             }
         } else {
-            status = "Allow \"Install unknown apps\" for Kotoba, then tap \"Install update\" again."
+            status = "Allow \"Install unknown apps\" for GIYO LINGUA AI, then tap \"Install update\" again."
             Updater.openInstallSettings(ctx)
         }
     }
