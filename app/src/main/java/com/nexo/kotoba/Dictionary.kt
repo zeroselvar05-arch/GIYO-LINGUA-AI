@@ -55,6 +55,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.res.stringResource
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -101,11 +102,11 @@ fun DictionaryScreen(store: Store, speaker: Speaker, modifier: Modifier = Modifi
 
     Column(modifier.fillMaxSize().padding(horizontal = 20.dp)) {
         Spacer(Modifier.height(8.dp))
-        Text("Dictionary", style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.ExtraBold)
+        Text(stringResource(R.string.dictionary_title), style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.ExtraBold)
         Text(
             if (DictionaryData.loaded)
-                "${DictionaryData.enAll.size} English · ${DictionaryData.jaAll.size} 日本語 · tap any word for AI insights"
-            else "Loading 240k+ words…",
+                stringResource(R.string.dictionary_stats, DictionaryData.enAll.size, DictionaryData.jaAll.size)
+            else stringResource(R.string.dictionary_loading_count),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -116,12 +117,12 @@ fun DictionaryScreen(store: Store, speaker: Speaker, modifier: Modifier = Modifi
             onValueChange = { q = it },
             modifier = Modifier.fillMaxWidth(),
             singleLine = true,
-            placeholder = { Text("Search any word: water, स्कूल, 寿司, sushi…") },
+            placeholder = { Text(stringResource(R.string.dictionary_search_hint)) },
             leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
             trailingIcon = if (q.isNotEmpty()) {
                 {
                     IconButton(onClick = { q = "" }) {
-                        Icon(Icons.Filled.Close, contentDescription = "Clear")
+                        Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.action_clear))
                     }
                 }
             } else null,
@@ -133,10 +134,10 @@ fun DictionaryScreen(store: Store, speaker: Speaker, modifier: Modifier = Modifi
             Modifier.horizontalScroll(rememberScrollState()),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            FilterChip(selected = filterTab == 0, onClick = { filterTab = 0 }, label = { Text("All") })
-            FilterChip(selected = filterTab == 1, onClick = { filterTab = 1 }, label = { Text("Course") })
-            FilterChip(selected = filterTab == 2, onClick = { filterTab = 2 }, label = { Text("English") })
-            FilterChip(selected = filterTab == 3, onClick = { filterTab = 3 }, label = { Text("Japanese") })
+            FilterChip(selected = filterTab == 0, onClick = { filterTab = 0 }, label = { Text(stringResource(R.string.dictionary_filter_all)) })
+            FilterChip(selected = filterTab == 1, onClick = { filterTab = 1 }, label = { Text(stringResource(R.string.dictionary_filter_course)) })
+            FilterChip(selected = filterTab == 2, onClick = { filterTab = 2 }, label = { Text(stringResource(R.string.dictionary_filter_english)) })
+            FilterChip(selected = filterTab == 3, onClick = { filterTab = 3 }, label = { Text(stringResource(R.string.dictionary_filter_japanese)) })
         }
         Spacer(Modifier.height(8.dp))
 
@@ -146,7 +147,7 @@ fun DictionaryScreen(store: Store, speaker: Speaker, modifier: Modifier = Modifi
                     CircularProgressIndicator()
                     Spacer(Modifier.height(12.dp))
                     Text(
-                        "Loading the full dictionary…",
+                        stringResource(R.string.dictionary_loading_full),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -157,7 +158,7 @@ fun DictionaryScreen(store: Store, speaker: Speaker, modifier: Modifier = Modifi
 
         if (query.isEmpty()) {
             Text(
-                "Tap any entry to see verb forms, kanji breakdown, real examples & on-device AI explanations. Try:",
+                stringResource(R.string.dictionary_empty_hint),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -175,13 +176,13 @@ fun DictionaryScreen(store: Store, speaker: Speaker, modifier: Modifier = Modifi
             }
         } else if (filtered.isEmpty()) {
             Text(
-                "No matches for \"$q\" in this filter.",
+                stringResource(R.string.dictionary_no_matches, q),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         } else {
             Text(
-                "${filtered.size} results for \"$q\" — tap for examples & AI breakdown",
+                stringResource(R.string.dictionary_results, filtered.size, q),
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.primary
@@ -254,7 +255,7 @@ private fun EnResultCard(e: EnEntry, store: Store, speaker: Speaker, onInspect: 
                 onClick = { speakIn(store, speaker, e.head, "en") },
                 modifier = Modifier.size(34.dp)
             ) {
-                Icon(Icons.Filled.VolumeUp, contentDescription = "Hear", modifier = Modifier.size(16.dp))
+                Icon(Icons.Filled.VolumeUp, contentDescription = stringResource(R.string.action_hear), modifier = Modifier.size(16.dp))
             }
         }
     }
@@ -480,13 +481,13 @@ private fun DictInspectorSheet(
                 ) {
                     Icon(Icons.Filled.VolumeUp, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(4.dp))
-                    Text("Hear")
+                    Text(stringResource(R.string.action_hear))
                 }
                 OutlinedButton(
                     onClick = { speakSlowIn(speaker, audioText, entryLang) },
                     shape = RoundedCornerShape(12.dp)
                 ) {
-                    Text("🐢 Slow")
+                    Text(stringResource(R.string.dictionary_slow))
                 }
                 if (matchedAppWord != null) {
                     val learned = matchedAppWord.id in store.srs
@@ -498,7 +499,7 @@ private fun DictInspectorSheet(
                             Icon(Icons.Filled.CheckCircle, contentDescription = null, modifier = Modifier.size(16.dp), tint = MaterialTheme.colorScheme.tertiary)
                             Spacer(Modifier.width(4.dp))
                         }
-                        Text(if (learned) "In SRS" else "+ SRS")
+                        Text(if (learned) stringResource(R.string.dictionary_in_srs) else stringResource(R.string.dictionary_add_srs))
                     }
                 }
             }
@@ -511,10 +512,10 @@ private fun DictInspectorSheet(
                     color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f)
                 ) {
                     Column(Modifier.padding(12.dp)) {
-                        Text("Verb Conjugations", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+                        Text(stringResource(R.string.dictionary_verb_conjugations), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
                         Spacer(Modifier.height(4.dp))
                         Text(
-                            "1st ${v.base}  ·  2nd ${v.v2}  ·  3rd ${v.v3}  ·  4th ${v.v4}" + if (v.irregular) " (irregular)" else "",
+                            "1st ${v.base}  ·  2nd ${v.v2}  ·  3rd ${v.v3}  ·  4th ${v.v4}" + if (v.irregular) " (${stringResource(R.string.dictionary_irregular)})" else "",
                             style = MaterialTheme.typography.bodyMedium
                         )
                     }
@@ -523,7 +524,7 @@ private fun DictInspectorSheet(
 
             if (kanjiInfo.isNotEmpty()) {
                 Spacer(Modifier.height(12.dp))
-                Text("Kanji Breakdown", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.dictionary_kanji_breakdown), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
                 Spacer(Modifier.height(6.dp))
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     kanjiInfo.take(4).forEach { k ->
@@ -535,7 +536,7 @@ private fun DictInspectorSheet(
                             Column(Modifier.padding(8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                                 Text(k.kanji, fontSize = 24.sp, fontWeight = FontWeight.Bold)
                                 Text(k.meaning, style = MaterialTheme.typography.labelSmall, maxLines = 1)
-                                Text("${k.strokes} strokes", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Text(stringResource(R.string.dictionary_strokes, k.strokes), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                         }
                     }
@@ -545,7 +546,7 @@ private fun DictInspectorSheet(
             Spacer(Modifier.height(14.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    if (insight.fromOnDeviceAi) "✨ AI Deep Dive" else "Usage & Context",
+                    if (insight.fromOnDeviceAi) stringResource(R.string.dictionary_ai_deep_dive) else stringResource(R.string.dictionary_usage_context),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier.weight(1f)
@@ -566,11 +567,11 @@ private fun DictInspectorSheet(
                     if (loadingAi) {
                         CircularProgressIndicator(Modifier.size(14.dp), strokeWidth = 2.dp)
                         Spacer(Modifier.width(6.dp))
-                        Text("Thinking…")
+                        Text(stringResource(R.string.grammar_thinking))
                     } else {
                         Icon(Icons.Filled.AutoAwesome, contentDescription = null, modifier = Modifier.size(15.dp))
                         Spacer(Modifier.width(4.dp))
-                        Text(if (hasModel) "Fresh AI Insight" else "Refresh")
+                        Text(if (hasModel) stringResource(R.string.dictionary_fresh_ai) else stringResource(R.string.dictionary_refresh))
                     }
                 }
             }
@@ -592,7 +593,7 @@ private fun DictInspectorSheet(
             }
 
             if (insight.collocations.isNotEmpty()) {
-                Text("Related & Collocations", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.dictionary_related_collocations), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
                 Spacer(Modifier.height(4.dp))
                 insight.collocations.forEach { c ->
                     Text("• $c", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -601,7 +602,7 @@ private fun DictInspectorSheet(
             }
 
             if (insight.examples.isNotEmpty()) {
-                Text("Example Sentences", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.dictionary_example_sentences), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
                 Spacer(Modifier.height(6.dp))
                 insight.examples.forEach { ex ->
                     Card(
