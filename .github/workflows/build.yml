@@ -1,4 +1,4 @@
-name: Build & Release APK
+name: Android Debug Build
 
 on:
   push:
@@ -6,16 +6,11 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   build:
     runs-on: ubuntu-latest
-    env:
-      KEYSTORE_PATH: ${{ github.workspace }}/kotoba-release.jks
-      KEYSTORE_PASSWORD: ${{ secrets.KEY_STORE_PASSWORD }}
-      KEY_ALIAS: ${{ secrets.ALIAS }}
-      KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -26,35 +21,19 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Setup Gradle
+      - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v3
 
-      - name: Make gradlew executable
+      - name: Make Gradle wrapper executable
         run: chmod +x gradlew
 
-      - name: Decode signing keystore
-        run: echo "${{ secrets.SIGNING_KEY }}" | base64 -d > "$KEYSTORE_PATH"
+      - name: Assemble debug APK
+        run: ./gradlew --no-daemon assembleDebug
 
-      - name: Build signed release APK
-        run: ./gradlew assembleRelease
-
-      - name: Get app version
-        id: version
-        run: echo "APP_VERSION=$(grep -oP 'versionName\s*=\s*\"\K[^\"]+' app/build.gradle.kts | head -1)" >> "$GITHUB_ENV"
-
-      - name: Upload APK artifact
+      - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: kotoba-release-${{ env.APP_VERSION }}
-          path: app/build/outputs/apk/release/app-release.apk
-          retention-days: 90
-
-      - name: Create GitHub Release
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: v${{ env.APP_VERSION }}
-          name: Kotoba v${{ env.APP_VERSION }}
-          body: |
-            Signed release APK for Kotoba ${{ env.APP_VERSION }}.
-          files: app/build/outputs/apk/release/app-release.apk
-          fail_on_unmatched_files: true
+          name: giyo-lingua-ai-debug
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
