@@ -91,9 +91,9 @@ fun LearnScreen(
                 .verticalScroll(scroll)
                 .padding(20.dp)
         ) {
-            Text("Learn", style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.ExtraBold)
+            Text(stringResource(R.string.learn_title), style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.ExtraBold)
             Text(
-                "Build vocabulary by topic, scripts, real dialogues, or custom AI lessons.",
+                stringResource(R.string.learn_description),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -112,9 +112,9 @@ fun LearnScreen(
                     Icon(Icons.Filled.AutoAwesome, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(28.dp))
                     Spacer(Modifier.width(12.dp))
                     Column(Modifier.weight(1f)) {
-                        Text("Create Custom AI Topic Lesson", fontWeight = FontWeight.ExtraBold)
+                        Text(stringResource(R.string.learn_custom_ai_title), fontWeight = FontWeight.ExtraBold)
                         Text(
-                            "Type any situation (cafe, airport, interview) and AI generates fresh words & quiz!",
+                            stringResource(R.string.learn_custom_ai_body),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onPrimaryContainer
                         )
@@ -129,7 +129,7 @@ fun LearnScreen(
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true,
                 shape = RoundedCornerShape(16.dp),
-                placeholder = { Text("Search lessons, topics, roleplays…") },
+                placeholder = { Text(stringResource(R.string.learn_search)) },
                 leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
                 trailingIcon = if (query.isNotEmpty()) {
                     {
@@ -182,7 +182,7 @@ fun LearnScreen(
             }
 
             if (activeFilter == 0 || activeFilter == 1) {
-                Text("Lessons", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.learn_lessons), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                 Text(
                     "${store.completedLessons.size}/${visible.size} completed",
                     style = MaterialTheme.typography.bodySmall,
@@ -424,14 +424,14 @@ private fun KanaModuleCard(store: Store, onClick: () -> Unit) {
             }
             Spacer(Modifier.width(16.dp))
             Column(Modifier.weight(1f)) {
-                Text("Hiragana & Katakana", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.learn_kana), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                 Text(
                     "46 characters each, with picture mnemonics and sound practice.",
                     style = MaterialTheme.typography.bodySmall
                 )
                 Spacer(Modifier.height(6.dp))
                 Text(
-                    "Start kana →",
+                    stringResource(R.string.learn_start_kana),
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.primary
                 )
@@ -465,14 +465,14 @@ private fun KanjiModuleCard(store: Store, onClick: () -> Unit) {
             }
             Spacer(Modifier.width(16.dp))
             Column(Modifier.weight(1f)) {
-                Text("Kanji (N5)", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.learn_kanji), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                 Text(
                     "47 essential kanji with readings and picture stories.",
                     style = MaterialTheme.typography.bodySmall
                 )
                 Spacer(Modifier.height(6.dp))
                 Text(
-                    "Start kanji →",
+                    stringResource(R.string.learn_start_kanji),
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.secondary
                 )
@@ -508,14 +508,14 @@ private fun AlphabetModuleCard(store: Store, onClick: () -> Unit) {
             }
             Spacer(Modifier.width(16.dp))
             Column(Modifier.weight(1f)) {
-                Text("English Alphabet", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.learn_alphabet), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                 Text(
                     "A to Z with sounds and example words — perfect for beginners.",
                     style = MaterialTheme.typography.bodySmall
                 )
                 Spacer(Modifier.height(6.dp))
                 Text(
-                    "Start ABC →",
+                    stringResource(R.string.learn_start_abc),
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.tertiary
                 )
