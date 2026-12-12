@@ -22,7 +22,7 @@ data class UpdateInfo(
 
 object Updater {
 
-    const val REPO = "codegeasse1/kotoba-learn"
+    const val REPO = "zeroselvar05-arch/GIYO-LINGUA-AI"
     const val REPO_URL = "https://github.com/$REPO"
     const val RELEASES_PAGE = "https://github.com/$REPO/releases/latest"
     private const val API = "https://api.github.com/repos/$REPO/releases/latest"
@@ -40,7 +40,7 @@ object Updater {
                 connectTimeout = 10000
                 readTimeout = 15000
                 setRequestProperty("Accept", "application/vnd.github+json")
-                setRequestProperty("User-Agent", "kotoba-app")
+                setRequestProperty("User-Agent", "giyo-lingua-ai")
             }
             try {
                 if (conn.responseCode !in 200..299) return@withContext null
