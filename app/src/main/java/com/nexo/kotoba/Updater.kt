@@ -91,7 +91,7 @@ object Updater {
         withContext(Dispatchers.IO) {
             if (url.isEmpty()) throw IllegalStateException("No APK asset in the latest release")
             val dir = File(ctx.cacheDir, "updates").apply { mkdirs() }
-            val out = File(dir, "kotoba-update.apk")
+            val out = File(dir, "giyo-lingua-ai-update.apk")
             if (out.exists()) out.delete()
 
             var conn = openFollowing(url)
@@ -133,7 +133,7 @@ object Updater {
             instanceFollowRedirects = true
             connectTimeout = 15000
             readTimeout = 60000
-            setRequestProperty("User-Agent", "kotoba-app")
+            setRequestProperty("User-Agent", "giyo-lingua-ai")
             setRequestProperty("Accept", "application/octet-stream")
         }
 
