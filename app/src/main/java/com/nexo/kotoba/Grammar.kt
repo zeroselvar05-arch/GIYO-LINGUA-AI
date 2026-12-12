@@ -106,7 +106,7 @@ fun GrammarScreen(
             if (query.isNotEmpty()) {
                 Spacer(Modifier.height(6.dp))
                 Text(
-                    "Searching \"$q\"",
+                    stringResource(R.string.grammar_searching, q),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.primary
                 )
@@ -159,7 +159,7 @@ fun GrammarScreen(
 
             if (query.isNotEmpty() && total == 0) {
                 Text(
-                    "No grammar topics match \"$q\". Try 'would', 'have', 'can', 'prepositions', 'tense'…",
+                    stringResource(R.string.grammar_no_results, q),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
