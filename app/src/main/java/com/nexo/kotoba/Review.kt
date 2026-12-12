@@ -44,6 +44,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.res.stringResource
 
 @Composable
 fun ReviewScreen(store: Store, speaker: Speaker, modifier: Modifier = Modifier) {
@@ -61,7 +62,7 @@ fun ReviewScreen(store: Store, speaker: Speaker, modifier: Modifier = Modifier) 
 
     when {
         smartQuizWords != null -> SmartQuizSession(
-            title = "AI Dynamic Review Quiz",
+            title = stringResource(R.string.review_ai_arena),
             words = smartQuizWords!!,
             targetLang = store.target,
             store = store,
@@ -111,9 +112,9 @@ private fun ReviewHome(
             .verticalScroll(rememberScrollState())
             .padding(20.dp)
     ) {
-        Text("Review", style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.ExtraBold)
+        Text(stringResource(R.string.review_title), style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.ExtraBold)
         Text(
-            "Spaced repetition flashcards + AI dynamic context quizzes.",
+            stringResource(R.string.review_description),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -130,10 +131,10 @@ private fun ReviewHome(
             ) {
                 Text("🧠", fontSize = 48.sp)
                 Spacer(Modifier.height(8.dp))
-                Text("$due words due", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.ExtraBold)
+                Text(stringResource(R.string.review_due, due), style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.ExtraBold)
                 Text(
-                    if (due > 0) "Perfect time to review — your memory is about to fade."
-                    else "All caught up! Test yourself in the AI Quiz Arena or add new words.",
+                    if (due > 0) stringResource(R.string.review_perfect_time)
+                    else stringResource(R.string.review_all_caught),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center
@@ -147,7 +148,7 @@ private fun ReviewHome(
                 ) {
                     Icon(Icons.Filled.PlayArrow, contentDescription = null)
                     Spacer(Modifier.width(6.dp))
-                    Text("Start SRS Flashcards")
+                    Text(stringResource(R.string.review_start_flashcards))
                 }
                 Spacer(Modifier.height(8.dp))
                 OutlinedButton(
@@ -157,7 +158,7 @@ private fun ReviewHome(
                 ) {
                     Icon(Icons.Filled.AutoAwesome, contentDescription = null)
                     Spacer(Modifier.width(6.dp))
-                    Text("Add 10 new words")
+                    Text(stringResource(R.string.review_add_words))
                 }
             }
         }
@@ -174,11 +175,11 @@ private fun ReviewHome(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Filled.Quiz, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                     Spacer(Modifier.width(8.dp))
-                    Text("AI Dynamic Quiz Arena", fontWeight = FontWeight.ExtraBold, style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.review_ai_arena), fontWeight = FontWeight.ExtraBold, style = MaterialTheme.typography.titleMedium)
                 }
                 Spacer(Modifier.height(6.dp))
                 Text(
-                    "Fresh every time: fill-in-the-blank context sentences, sentence builder tiles, listening comprehension, and AI writing challenges.",
+                    stringResource(R.string.review_ai_description),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -190,7 +191,7 @@ private fun ReviewHome(
                 ) {
                     Icon(Icons.Filled.AutoAwesome, contentDescription = null)
                     Spacer(Modifier.width(6.dp))
-                    Text("Launch Fresh AI Quiz")
+                    Text(stringResource(R.string.review_launch_quiz))
                 }
             }
         }
@@ -203,11 +204,10 @@ private fun ReviewHome(
             border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
         ) {
             Column(Modifier.padding(18.dp)) {
-                Text("How SM-2 works", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.review_sm2_title), fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
                 Spacer(Modifier.height(6.dp))
                 Text(
-                    "Every word you learn gets its own schedule. Get it right and it comes back in a day, " +
-                        "then a week, then a month. Get it wrong and it returns in 10 minutes.",
+                    stringResource(R.string.review_sm2_body),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -247,16 +247,16 @@ private fun ReviewSession(
         ) {
             Text("🌟", fontSize = 72.sp)
             Spacer(Modifier.height(16.dp))
-            Text("Review complete!", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.ExtraBold)
+            Text(stringResource(R.string.review_complete), style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.ExtraBold)
             Spacer(Modifier.height(8.dp))
             Text(
-                "You reviewed ${queue.size} words. They'll return right before you'd forget them.",
+                stringResource(R.string.review_reviewed_count, queue.size),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center
             )
             Spacer(Modifier.height(24.dp))
-            Button(onClick = onFinish, modifier = Modifier.fillMaxWidth()) { Text("Done") }
+            Button(onClick = onFinish, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.review_done)) }
         }
         return
     }
@@ -274,7 +274,7 @@ private fun ReviewSession(
         )
         Spacer(Modifier.height(10.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("Card ${index + 1}/${queue.size}", style = MaterialTheme.typography.labelLarge)
+            Text(stringResource(R.string.review_card_count, index + 1, queue.size), style = MaterialTheme.typography.labelLarge)
             Spacer(Modifier.weight(1f))
             Text(
                 "${languageLabel(store.target)} → ${languageLabel(store.nativeLang)}",
@@ -319,18 +319,18 @@ private fun ReviewSession(
                     }
                     Spacer(Modifier.height(12.dp))
                     TextButton(onClick = { showExampleSheet = true }) {
-                        Text("✨ See AI Examples")
+                        Text(stringResource(R.string.review_see_examples))
                     }
                 } else {
-                    Text("🔊 Listen…", style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.review_listen), style = MaterialTheme.typography.titleMedium)
                     Text(
-                        "What does it mean? Tap reveal.",
+                        stringResource(R.string.review_meaning_prompt),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     Spacer(Modifier.height(10.dp))
                     FilledIconButton(onClick = { speak(store, speaker, if (targetJa) w.kana else w.en, targetJa) }) {
-                        Icon(Icons.Filled.VolumeUp, contentDescription = "Hear again")
+                        Icon(Icons.Filled.VolumeUp, contentDescription = stringResource(R.string.review_hear_again))
                     }
                 }
             }
@@ -342,10 +342,10 @@ private fun ReviewSession(
                 onClick = { revealed = true },
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(14.dp)
-            ) { Text("Reveal answer") }
+            ) { Text(stringResource(R.string.review_reveal)) }
         } else {
             Text(
-                "How well did you remember it?",
+                stringResource(R.string.review_memory_rating),
                 style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier.padding(bottom = 8.dp)
             )
@@ -353,19 +353,19 @@ private fun ReviewSession(
                 Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(6.dp)
             ) {
-                GradeButton("Again", Color(0xFFD64545), Modifier.weight(1f)) {
+                GradeButton(stringResource(R.string.review_again), Color(0xFFD64545), Modifier.weight(1f)) {
                     store.grade(w.id, 0)
                     next()
                 }
-                GradeButton("Hard", Color(0xFFE8A33D), Modifier.weight(1f)) {
+                GradeButton(stringResource(R.string.review_hard), Color(0xFFE8A33D), Modifier.weight(1f)) {
                     store.grade(w.id, 1)
                     next()
                 }
-                GradeButton("Good", Color(0xFF2E9E5B), Modifier.weight(1f)) {
+                GradeButton(stringResource(R.string.review_good), Color(0xFF2E9E5B), Modifier.weight(1f)) {
                     store.grade(w.id, 2)
                     next()
                 }
-                GradeButton("Easy", Color(0xFF2E7DBF), Modifier.weight(1f)) {
+                GradeButton(stringResource(R.string.review_easy), Color(0xFF2E7DBF), Modifier.weight(1f)) {
                     store.grade(w.id, 3)
                     next()
                 }
