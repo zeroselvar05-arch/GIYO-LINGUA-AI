@@ -216,7 +216,7 @@ fun ProfileScreen(
             Column(Modifier.padding(20.dp)) {
                 Text("My native language", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                 Text(
-                    "Kotoba teaches you with explanations in this language.",
+                    "GIYO teaches you with explanations in this language.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -340,9 +340,9 @@ fun ProfileScreen(
         Text("About", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
         Spacer(Modifier.height(4.dp))
         Text(
-            "Kotoba Studio is a free, offline-first AI language-learning app. Learn Japanese, English, " +
-                "Spanish, Hindi and 8 more — with on-device GGUF AI examples, dynamic quizzes, live tutor chat, " +
-                "240k+ dictionary and SM-2 spaced repetition.",
+            "GIYO LINGUA AI is an offline-first language-learning app focused on English and Japanese. " +
+                "Core lessons, review scheduling and the dictionary are designed to work offline. Optional on-device AI is an add-on. " +
+                "Content licensing and offline voice availability are being audited before release.",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
