@@ -35,7 +35,7 @@ class Store(private val ctx: Context) {
     var srs by mutableStateOf(mapOf<String, Card>())
         private set
 
-    var nativeLang by mutableStateOf("en")
+    var nativeLang by mutableStateOf("ar")
     var target by mutableStateOf("ja")
     var onboarded by mutableStateOf(false)
     var showRomaji by mutableStateOf(true)
@@ -62,7 +62,7 @@ class Store(private val ctx: Context) {
             lastDay = o.optLong("lastDay", 0)
             val legacy = o.optString("direction", "JAPANESE")
             target = o.optString("target", "").ifEmpty { if (legacy == "ENGLISH") "en" else "ja" }
-            nativeLang = o.optString("native", "en")
+            nativeLang = o.optString("native", "ar")
             onboarded = o.optBoolean("onboarded", false)
             showRomaji = o.optBoolean("showRomaji", true)
             showTranslations = o.optBoolean("showTranslations", true)
