@@ -106,4 +106,30 @@
     <string name="grammar_explain">🤖 اشرح السبب</string>
     <string name="grammar_next_question">السؤال التالي</string>
     <string name="grammar_results">عرض النتائج</string>
+
+    <string name="dictionary_title">القاموس</string>
+    <string name="dictionary_stats">%1$d كلمة إنجليزية · %2$d كلمة يابانية · اضغط على أي كلمة لاستكشافها</string>
+    <string name="dictionary_loading_count">جارٍ تحميل أكثر من 240 ألف كلمة…</string>
+    <string name="dictionary_search_hint">ابحث عن كلمة: water أو school أو 寿司 أو sushi…</string>
+    <string name="dictionary_filter_all">الكل</string>
+    <string name="dictionary_filter_course">محتوى الدورة</string>
+    <string name="dictionary_filter_english">الإنجليزية</string>
+    <string name="dictionary_filter_japanese">اليابانية</string>
+    <string name="dictionary_loading_full">جارٍ تحميل القاموس الكامل…</string>
+    <string name="dictionary_empty_hint">اضغط على أي كلمة لرؤية تصريف الأفعال وتحليل الكانجي والأمثلة وشروحات الذكاء الاصطناعي على الجهاز. جرّب:</string>
+    <string name="dictionary_no_matches">لا توجد نتائج تطابق "%1$s" ضمن هذا المرشح.</string>
+    <string name="dictionary_results">%1$d نتيجة للبحث عن "%2$s" — اضغط لرؤية الأمثلة والتحليل</string>
+    <string name="dictionary_slow">🐢 ببطء</string>
+    <string name="dictionary_in_srs">ضمن المراجعة</string>
+    <string name="dictionary_add_srs">+ أضف للمراجعة</string>
+    <string name="dictionary_verb_conjugations">تصريفات الفعل</string>
+    <string name="dictionary_irregular">غير منتظم</string>
+    <string name="dictionary_kanji_breakdown">تحليل الكانجي</string>
+    <string name="dictionary_strokes">%1$d ضربة قلم</string>
+    <string name="dictionary_ai_deep_dive">✨ تحليل معمّق بالذكاء الاصطناعي</string>
+    <string name="dictionary_usage_context">الاستخدام والسياق</string>
+    <string name="dictionary_fresh_ai">رؤية جديدة من الذكاء الاصطناعي</string>
+    <string name="dictionary_refresh">تحديث</string>
+    <string name="dictionary_related_collocations">كلمات وتراكيب مرتبطة</string>
+    <string name="dictionary_example_sentences">جمل توضيحية</string>
 </resources>
