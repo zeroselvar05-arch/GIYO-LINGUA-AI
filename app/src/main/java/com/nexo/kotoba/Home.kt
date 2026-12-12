@@ -57,6 +57,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -133,7 +134,7 @@ fun HomeScreen(
                     )
                     Spacer(Modifier.width(5.dp))
                     Text(
-                        if (aiReady) "AI Ready" else "Get AI",
+                        stringResource(if (aiReady) R.string.home_ai_ready else R.string.home_get_ai),
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.Bold,
                         color = if (aiReady) MaterialTheme.colorScheme.onTertiaryContainer
@@ -151,7 +152,7 @@ fun HomeScreen(
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
             ) {
                 Box(contentAlignment = Alignment.Center) {
-                    Icon(Icons.Filled.Person, contentDescription = "Profile & Languages", modifier = Modifier.size(22.dp))
+                    Icon(Icons.Filled.Person, contentDescription = stringResource(R.string.home_profile_languages), modifier = Modifier.size(22.dp))
                 }
             }
         }
@@ -210,14 +211,14 @@ fun HomeScreen(
                             color = Color.White
                         )
                         Text(
-                            "Best: ${store.bestStreak} days · ${store.wordsLearnedCount()} words in SRS",
+                            stringResource(R.string.home_best_streak, store.bestStreak, store.wordsLearnedCount()),
                             style = MaterialTheme.typography.bodySmall,
                             color = Color.White.copy(alpha = 0.85f)
                         )
                         Spacer(Modifier.height(10.dp))
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                             Text(
-                                "Today's goal",
+                                stringResource(R.string.home_daily_goal),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = Color.White.copy(alpha = 0.9f)
                             )
@@ -262,12 +263,12 @@ fun HomeScreen(
                     Spacer(Modifier.width(12.dp))
                     Column(Modifier.weight(1f)) {
                         Text(
-                            "Unlock Offline AI (138–230 MB, 1-time)",
+                            stringResource(R.string.home_offline_ai_title),
                             fontWeight = FontWeight.ExtraBold,
                             style = MaterialTheme.typography.titleSmall
                         )
                         Text(
-                            "Download a tiny model inside the app — zero API keys. Generates fresh examples, smart quizzes & live tutor chat!",
+                            stringResource(R.string.home_offline_ai_body),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSecondaryContainer
                         )
@@ -279,13 +280,13 @@ fun HomeScreen(
 
         // 2x2 Quick Studio Grid
         val due = store.dueCount()
-        Text("Practice Studio", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+        Text(stringResource(R.string.home_practice_studio), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
         Spacer(Modifier.height(8.dp))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             StudioActionCard(
                 icon = Icons.Filled.Quiz,
-                title = "AI Quiz Arena",
-                subtitle = "Fresh 6-mode test",
+                title = stringResource(R.string.home_quiz_arena),
+                subtitle = stringResource(R.string.home_quiz_subtitle),
                 tint = MaterialTheme.colorScheme.primary,
                 onClick = {
                     val dueWords = store.dueCards(15).mapNotNull { (id, _) ->
@@ -297,8 +298,8 @@ fun HomeScreen(
             )
             StudioActionCard(
                 icon = Icons.Filled.AutoAwesome,
-                title = "AI Tutor Chat",
-                subtitle = "Roleplay & Coach",
+                title = stringResource(R.string.home_tutor_chat),
+                subtitle = stringResource(R.string.home_tutor_subtitle),
                 tint = MaterialTheme.colorScheme.secondary,
                 onClick = onOpenAiTutor
             )
@@ -307,14 +308,14 @@ fun HomeScreen(
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             StudioActionCard(
                 icon = Icons.Filled.Psychology,
-                title = "SRS Review",
-                subtitle = if (due > 0) "$due words due" else "All caught up ✓",
+                title = stringResource(R.string.home_srs_review),
+                subtitle = if (due > 0) stringResource(R.string.home_words_due, due) else stringResource(R.string.home_all_caught_up),
                 tint = MaterialTheme.colorScheme.tertiary,
                 onClick = { onNav(Screen.REVIEW) }
             )
             StudioActionCard(
                 icon = Icons.Filled.Search,
-                title = "Dictionary",
+                title = stringResource(R.string.home_dictionary),
                 subtitle = "240k+ words & verbs",
                 tint = MaterialTheme.colorScheme.primary,
                 onClick = { onNav(Screen.DICTIONARY) }
@@ -339,7 +340,7 @@ fun HomeScreen(
                             color = MaterialTheme.colorScheme.primaryContainer
                         ) {
                             Text(
-                                "WORD OF THE DAY",
+                                stringResource(R.string.home_word_of_day),
                                 Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.ExtraBold,
@@ -351,7 +352,7 @@ fun HomeScreen(
                             onClick = { speak(store, speaker, targetMain, store.target != "en") },
                             modifier = Modifier.size(36.dp)
                         ) {
-                            Icon(Icons.Filled.VolumeUp, contentDescription = "Hear", modifier = Modifier.size(18.dp))
+                            Icon(Icons.Filled.VolumeUp, contentDescription = stringResource(R.string.home_hear), modifier = Modifier.size(18.dp))
                         }
                     }
                     Spacer(Modifier.height(10.dp))
@@ -379,7 +380,7 @@ fun HomeScreen(
                             modifier = Modifier.weight(1f),
                             shape = RoundedCornerShape(12.dp)
                         ) {
-                            Text("✨ AI Examples")
+                            Text(stringResource(R.string.home_ai_examples))
                         }
                         Button(
                             onClick = { store.toggleCard(w.id) },
@@ -389,9 +390,9 @@ fun HomeScreen(
                             if (inSrs) {
                                 Icon(Icons.Filled.CheckCircle, contentDescription = null, modifier = Modifier.size(16.dp))
                                 Spacer(Modifier.width(4.dp))
-                                Text("In SRS")
+                                Text(stringResource(R.string.home_in_srs))
                             } else {
-                                Text("+ Learn Word")
+                                Text(stringResource(R.string.home_learn_word))
                             }
                         }
                     }
@@ -419,7 +420,7 @@ fun HomeScreen(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Filled.AutoAwesome, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(8.dp))
-                    Text("Study tip", fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.home_study_tip), fontWeight = FontWeight.Bold)
                 }
                 Spacer(Modifier.height(6.dp))
                 Text(Tips.tipOfTheDay(), style = MaterialTheme.typography.bodyMedium)
