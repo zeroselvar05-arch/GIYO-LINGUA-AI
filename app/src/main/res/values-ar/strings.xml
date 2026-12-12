@@ -91,7 +91,6 @@
     <string name="grammar_tenses">الأزمنة</string>
     <string name="grammar_english_patterns">أنماط اللغة الإنجليزية</string>
     <string name="grammar_english_essentials">أساسيات قواعد الإنجليزية</string>
-    <string name="action_back">رجوع</string>
     <string name="grammar_practice">تدريب</string>
     <string name="grammar_not_enough_examples">لا توجد أمثلة كافية للتدرّب على هذا النمط حالياً.</string>
     <string name="grammar_back_examples">العودة إلى الأمثلة</string>
