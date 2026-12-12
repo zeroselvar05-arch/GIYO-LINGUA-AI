@@ -37,4 +37,16 @@
     <string name="home_in_srs">In SRS</string>
     <string name="home_learn_word">+ Learn Word</string>
     <string name="home_study_tip">Study tip</string>
+    <string name="learn_title">Learn</string>
+    <string name="learn_description">Build vocabulary by topic, scripts, real dialogues, or custom AI lessons.</string>
+    <string name="learn_custom_ai_title">Create Custom AI Topic Lesson</string>
+    <string name="learn_custom_ai_body">Type any situation (cafe, airport, interview) and AI generates fresh words & quiz!</string>
+    <string name="learn_search">Search lessons, topics, roleplays…</string>
+    <string name="learn_lessons">Lessons</string>
+    <string name="learn_kana">Hiragana & Katakana</string>
+    <string name="learn_kanji">Kanji (N5)</string>
+    <string name="learn_alphabet">English Alphabet</string>
+    <string name="learn_start_kana">Start kana →</string>
+    <string name="learn_start_kanji">Start kanji →</string>
+    <string name="learn_start_abc">Start ABC →</string>
 </resources>
