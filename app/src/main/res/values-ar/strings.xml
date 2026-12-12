@@ -10,4 +10,9 @@
     <string name="action_start_learning">ابدأ التعلم</string>
     <string name="action_skip">تخطّي</string>
     <string name="action_back">رجوع</string>
+    <string name="tab_home">الرئيسية</string>
+    <string name="tab_learn">تعلّم</string>
+    <string name="tab_review">المراجعة</string>
+    <string name="tab_grammar">القواعد</string>
+    <string name="tab_words">الكلمات</string>
 </resources>
