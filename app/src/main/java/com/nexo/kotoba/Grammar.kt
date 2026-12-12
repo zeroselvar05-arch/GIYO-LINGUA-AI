@@ -45,6 +45,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.res.stringResource
 import kotlinx.coroutines.launch
 
 @Composable
@@ -78,9 +79,9 @@ fun GrammarScreen(
                 .verticalScroll(scroll)
                 .padding(horizontal = 20.dp, vertical = 16.dp)
         ) {
-            Text("Grammar", style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.ExtraBold)
+            Text(stringResource(R.string.grammar_title), style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.ExtraBold)
             Text(
-                "Learn the patterns, not the jargon — search any topic like 'would' or 'have'.",
+                stringResource(R.string.grammar_description),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -91,12 +92,12 @@ fun GrammarScreen(
                 onValueChange = { q = it },
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true,
-                placeholder = { Text("Search grammar — e.g. would, have, prepositions…") },
+                placeholder = { Text(stringResource(R.string.grammar_search)) },
                 leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
                 trailingIcon = if (q.isNotEmpty()) {
                     {
                         IconButton(onClick = { q = "" }) {
-                            Icon(Icons.Filled.Close, contentDescription = "Clear")
+                            Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.action_clear))
                         }
                     }
                 } else null,
@@ -143,7 +144,7 @@ fun GrammarScreen(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(16.dp)
                 ) {
-                    Text("🎯 Practice random grammar")
+                    Text(stringResource(R.string.grammar_practice_random))
                 }
                 Spacer(Modifier.height(8.dp))
                 OutlinedButton(
@@ -151,7 +152,7 @@ fun GrammarScreen(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(16.dp)
                 ) {
-                    Text("✍️ Check my sentence with AI Coach")
+                    Text(stringResource(R.string.grammar_ai_coach))
                 }
                 Spacer(Modifier.height(14.dp))
             }
@@ -166,25 +167,25 @@ fun GrammarScreen(
             } else if (learningOther) {
                 SectionList("${nativeName(targetLang).substringAfter(' ')} patterns", otherCoreMatches, query.isNotEmpty(), store.nativeLang, onClick = { open = it })
                 Spacer(Modifier.height(12.dp))
-                SectionList("Grammar essentials", otherEssentials, query.isNotEmpty(), store.nativeLang, onClick = { open = it })
+                SectionList(stringResource(R.string.grammar_essentials), otherEssentials, query.isNotEmpty(), store.nativeLang, onClick = { open = it })
                 Spacer(Modifier.height(12.dp))
             } else {
                 if (learningJa) {
-                    SectionList("Japanese patterns", jaCore, query.isNotEmpty(), store.nativeLang, onClick = { open = it })
+                    SectionList(stringResource(R.string.grammar_japanese_patterns), jaCore, query.isNotEmpty(), store.nativeLang, onClick = { open = it })
                     Spacer(Modifier.height(12.dp))
-                    SectionList("Genki Textbook 1", genki, query.isNotEmpty(), store.nativeLang, onClick = { open = it })
+                    SectionList(stringResource(R.string.grammar_genki), genki, query.isNotEmpty(), store.nativeLang, onClick = { open = it })
                     Spacer(Modifier.height(12.dp))
-                    SectionList("Japanese From Zero", jfz, query.isNotEmpty(), store.nativeLang, onClick = { open = it })
+                    SectionList(stringResource(R.string.grammar_jfz), jfz, query.isNotEmpty(), store.nativeLang, onClick = { open = it })
                     Spacer(Modifier.height(12.dp))
-                    SectionList("Japanese Essentials", jg, query.isNotEmpty(), store.nativeLang, onClick = { open = it })
+                    SectionList(stringResource(R.string.grammar_japanese_essentials), jg, query.isNotEmpty(), store.nativeLang, onClick = { open = it })
                     Spacer(Modifier.height(12.dp))
                 }
                 if (learningEn) {
-                    SectionList("Tenses", tenses, query.isNotEmpty(), store.nativeLang, onClick = { open = it })
+                    SectionList(stringResource(R.string.grammar_tenses), tenses, query.isNotEmpty(), store.nativeLang, onClick = { open = it })
                     Spacer(Modifier.height(12.dp))
-                    SectionList("English patterns", enCore, query.isNotEmpty(), store.nativeLang, onClick = { open = it })
+                    SectionList(stringResource(R.string.grammar_english_patterns), enCore, query.isNotEmpty(), store.nativeLang, onClick = { open = it })
                     Spacer(Modifier.height(12.dp))
-                    SectionList("English Grammar Essentials", eg, query.isNotEmpty(), store.nativeLang, onClick = { open = it })
+                    SectionList(stringResource(R.string.grammar_english_essentials), eg, query.isNotEmpty(), store.nativeLang, onClick = { open = it })
                     Spacer(Modifier.height(12.dp))
                 }
             }
@@ -271,7 +272,7 @@ private fun PatternDetail(p: Pattern, store: Store, speaker: Speaker, modifier: 
         Spacer(Modifier.height(8.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onClose) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.action_back))
             }
             Column {
                 Text(p.titleEn, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
@@ -334,7 +335,7 @@ private fun PatternDetail(p: Pattern, store: Store, speaker: Speaker, modifier: 
                             onClick = { speak(store, speaker, ex.ja, p.lang != "en") },
                             modifier = Modifier.size(38.dp)
                         ) {
-                            Icon(Icons.Filled.VolumeUp, contentDescription = "Hear", modifier = Modifier.size(18.dp))
+                            Icon(Icons.Filled.VolumeUp, contentDescription = stringResource(R.string.action_hear), modifier = Modifier.size(18.dp))
                         }
                     }
                 }
@@ -440,11 +441,11 @@ private fun PatternQuiz(
         Spacer(Modifier.height(8.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onClose) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.action_back))
             }
             Column {
                 Text(
-                    "Practice",
+                    stringResource(R.string.grammar_practice),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold
                 )
@@ -461,14 +462,14 @@ private fun PatternQuiz(
             if (questions.isEmpty()) {
                 Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp)) {
                     Text(
-                        "This pattern doesn't have enough examples to practise yet. Add more sentences and try again.",
+                        stringResource(R.string.grammar_not_enough_examples),
                         modifier = Modifier.padding(18.dp),
                         style = MaterialTheme.typography.bodyMedium
                     )
                 }
                 Spacer(Modifier.height(12.dp))
                 OutlinedButton(onClick = onClose, modifier = Modifier.fillMaxWidth()) {
-                    Text("Back to examples")
+                    Text(stringResource(R.string.grammar_back_examples))
                 }
                 Spacer(Modifier.height(24.dp))
                 return@Column
@@ -486,13 +487,13 @@ private fun PatternQuiz(
                 ) {
                     Column(Modifier.fillMaxWidth().padding(22.dp)) {
                         Text(
-                            if (perfect) "Perfect score! 🎉" else "Nice work!",
+                            if (perfect) stringResource(R.string.grammar_perfect) else stringResource(R.string.grammar_nice_work),
                             style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold
                         )
                         Spacer(Modifier.height(6.dp))
                         Text(
-                            "You got $score out of ${questions.size} correct.",
+                            stringResource(R.string.grammar_score_result, score, questions.size),
                             style = MaterialTheme.typography.bodyMedium
                         )
                     }
@@ -502,7 +503,7 @@ private fun PatternQuiz(
                     onClick = { qi = 0; score = 0; picked = null },
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text("Practise again")
+                    Text(stringResource(R.string.grammar_practise_again))
                 }
                 Spacer(Modifier.height(8.dp))
                 OutlinedButton(onClick = onClose, modifier = Modifier.fillMaxWidth()) {
@@ -514,13 +515,13 @@ private fun PatternQuiz(
 
             val q = questions[qi]
             Text(
-                "Question ${qi + 1} of ${questions.size}",
+                stringResource(R.string.grammar_question, qi + 1, questions.size),
                 style = MaterialTheme.typography.labelLarge,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.primary
             )
             Text(
-                "Score: $score",
+                stringResource(R.string.grammar_score, score),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -533,7 +534,7 @@ private fun PatternQuiz(
             ) {
                 Column(Modifier.padding(18.dp)) {
                     Text(
-                        "Choose the sentence that means:",
+                        stringResource(R.string.grammar_choose_meaning),
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -601,7 +602,7 @@ private fun PatternQuiz(
                         },
                         enabled = !explaining
                     ) {
-                        Text(if (explaining) "Thinking…" else "🤖 Explain why")
+                        Text(if (explaining) stringResource(R.string.grammar_thinking) else stringResource(R.string.grammar_explain))
                     }
                 }
                 aiExplain?.let { exp ->
@@ -623,7 +624,7 @@ private fun PatternQuiz(
                     },
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text(if (qi < questions.size - 1) "Next question" else "See results")
+                    Text(if (qi < questions.size - 1) stringResource(R.string.grammar_next_question) else stringResource(R.string.grammar_results))
                 }
             }
             Spacer(Modifier.height(24.dp))
