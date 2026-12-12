@@ -91,11 +91,6 @@ class MainActivity : ComponentActivity() {
                 val clipboard = LocalClipboardManager.current
                 var crashLog by remember { mutableStateOf(CrashReporter.consumeLastCrash(ctx)) }
                 var updateInfo by remember { mutableStateOf<UpdateInfo?>(null) }
-                LaunchedEffect(store.onboarded) {
-                    if (!store.onboarded) return@LaunchedEffect
-                    val info = Updater.check(ctx)
-                    if (info != null && info.version != store.dismissedUpdate) updateInfo = info
-                }
 
                 BackHandler(enabled = showProfile || showAiTutor || quickQuizWords != null || screen != Screen.HOME) {
                     when {
