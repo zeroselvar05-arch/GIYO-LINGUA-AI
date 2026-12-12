@@ -24,7 +24,7 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun OnboardingDialog(store: Store, onDone: () -> Unit) {
     var step by remember { mutableStateOf(0) }
-    var native by remember { mutableStateOf("en") }
+    var native by remember { mutableStateOf("ar") }
     var target by remember { mutableStateOf("ja") }
 
     AlertDialog(
@@ -89,7 +89,7 @@ fun OnboardingDialog(store: Store, onDone: () -> Unit) {
         dismissButton = {
             if (step == 0) {
                 TextButton(onClick = {
-                    store.finishOnboarding("en", "ja")
+                    store.finishOnboarding("ar", "ja")
                     onDone()
                 }) { Text("Skip") }
             } else {
