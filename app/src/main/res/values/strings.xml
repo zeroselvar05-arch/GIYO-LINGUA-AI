@@ -15,4 +15,26 @@
     <string name="tab_review">Review</string>
     <string name="tab_grammar">Grammar</string>
     <string name="tab_words">Words</string>
+    <string name="home_ai_ready">AI Ready</string>
+    <string name="home_get_ai">Get AI</string>
+    <string name="home_profile_languages">Profile & Languages</string>
+    <string name="home_best_streak">Best: %1$d days · %2$d words in SRS</string>
+    <string name="home_daily_goal">Today's goal</string>
+    <string name="home_offline_ai_title">Unlock Offline AI (138–230 MB, 1-time)</string>
+    <string name="home_offline_ai_body">Download a small model inside the app — no API keys. It can generate examples, quizzes and tutor chat.</string>
+    <string name="home_practice_studio">Practice Studio</string>
+    <string name="home_quiz_arena">AI Quiz Arena</string>
+    <string name="home_quiz_subtitle">Fresh 6-mode test</string>
+    <string name="home_tutor_chat">AI Tutor Chat</string>
+    <string name="home_tutor_subtitle">Roleplay & Coach</string>
+    <string name="home_srs_review">SRS Review</string>
+    <string name="home_words_due">%1$d words due</string>
+    <string name="home_all_caught_up">All caught up ✓</string>
+    <string name="home_dictionary">Dictionary</string>
+    <string name="home_word_of_day">WORD OF THE DAY</string>
+    <string name="home_hear">Hear</string>
+    <string name="home_ai_examples">✨ AI Examples</string>
+    <string name="home_in_srs">In SRS</string>
+    <string name="home_learn_word">+ Learn Word</string>
+    <string name="home_study_tip">Study tip</string>
 </resources>
