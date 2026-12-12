@@ -18,6 +18,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
@@ -31,7 +32,10 @@ fun OnboardingDialog(store: Store, onDone: () -> Unit) {
         onDismissRequest = {},
         title = {
             Text(
-                if (step == 0) "What is your native language?" else "What do you want to learn?",
+                stringResource(
+                    if (step == 0) R.string.onboarding_native_title
+                    else R.string.onboarding_target_title
+                ),
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold
             )
@@ -51,8 +55,8 @@ fun OnboardingDialog(store: Store, onDone: () -> Unit) {
                     }
                     Spacer(Modifier.height(4.dp))
                     Text(
-                        "GIYO teaches you with explanations in YOUR language. " +
-                            "If yours isn't listed yet, English works as a fallback.",
+                        stringResource(R.string.onboarding_explanation) + " " +
+                            stringResource(R.string.onboarding_fallback),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -66,10 +70,15 @@ fun OnboardingDialog(store: Store, onDone: () -> Unit) {
                     }
                     Spacer(Modifier.height(4.dp))
                     Text(
-                        if (target == native)
-                            "Learning and native language are the same — pick a different one to study if you can."
-                        else
-                            "You'll study ${nativeName(target)} with ${nativeName(native)} explanations.",
+                        if (target == native) {
+                            stringResource(R.string.onboarding_same_language)
+                        } else {
+                            stringResource(
+                                R.string.onboarding_target_explanation,
+                                nativeName(target),
+                                nativeName(native)
+                            )
+                        },
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -78,12 +87,16 @@ fun OnboardingDialog(store: Store, onDone: () -> Unit) {
         },
         confirmButton = {
             if (step == 0) {
-                TextButton(onClick = { step = 1 }) { Text("Next") }
+                TextButton(onClick = { step = 1 }) {
+                    Text(stringResource(R.string.action_next))
+                }
             } else {
                 TextButton(onClick = {
                     store.finishOnboarding(native, target)
                     onDone()
-                }) { Text("Start learning") }
+                }) {
+                    Text(stringResource(R.string.action_start_learning))
+                }
             }
         },
         dismissButton = {
@@ -91,9 +104,13 @@ fun OnboardingDialog(store: Store, onDone: () -> Unit) {
                 TextButton(onClick = {
                     store.finishOnboarding("ar", "ja")
                     onDone()
-                }) { Text("Skip") }
+                }) {
+                    Text(stringResource(R.string.action_skip))
+                }
             } else {
-                TextButton(onClick = { step = 0 }) { Text("Back") }
+                TextButton(onClick = { step = 0 }) {
+                    Text(stringResource(R.string.action_back))
+                }
             }
         }
     )
