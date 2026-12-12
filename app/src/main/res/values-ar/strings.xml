@@ -37,4 +37,16 @@
     <string name="home_in_srs">ضمن المراجعة</string>
     <string name="home_learn_word">+ تعلّم الكلمة</string>
     <string name="home_study_tip">نصيحة للتعلّم</string>
+    <string name="learn_title">التعلّم</string>
+    <string name="learn_description">طوّر مفرداتك عبر الموضوعات وأنظمة الكتابة والحوارات الواقعية أو دروس مخصصة بالذكاء الاصطناعي.</string>
+    <string name="learn_custom_ai_title">أنشئ درساً مخصصاً بالذكاء الاصطناعي</string>
+    <string name="learn_custom_ai_body">اكتب موقفاً مثل المقهى أو المطار أو مقابلة عمل، وسيُنشئ الذكاء الاصطناعي كلمات واختباراً جديدين.</string>
+    <string name="learn_search">ابحث عن الدروس والموضوعات والحورات…</string>
+    <string name="learn_lessons">الدروس</string>
+    <string name="learn_kana">هيراغانا وكاتاكانا</string>
+    <string name="learn_kanji">كانجي (N5)</string>
+    <string name="learn_alphabet">الأبجدية الإنجليزية</string>
+    <string name="learn_start_kana">ابدأ الكانا ←</string>
+    <string name="learn_start_kanji">ابدأ الكانجي ←</string>
+    <string name="learn_start_abc">ابدأ الحروف ←</string>
 </resources>
