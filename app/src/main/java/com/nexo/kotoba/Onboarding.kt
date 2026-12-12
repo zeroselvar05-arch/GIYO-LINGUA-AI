@@ -51,7 +51,7 @@ fun OnboardingDialog(store: Store, onDone: () -> Unit) {
                     }
                     Spacer(Modifier.height(4.dp))
                     Text(
-                        "Kotoba teaches you with explanations in YOUR language. " +
+                        "GIYO teaches you with explanations in YOUR language. " +
                             "If yours isn't listed yet, English works as a fallback.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
