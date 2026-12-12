@@ -91,7 +91,6 @@
     <string name="grammar_tenses">Tenses</string>
     <string name="grammar_english_patterns">English patterns</string>
     <string name="grammar_english_essentials">English grammar essentials</string>
-    <string name="action_back">Back</string>
     <string name="grammar_practice">Practice</string>
     <string name="grammar_not_enough_examples">There are not enough examples for this pattern to practise yet.</string>
     <string name="grammar_back_examples">Back to examples</string>
