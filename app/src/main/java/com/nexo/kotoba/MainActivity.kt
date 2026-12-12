@@ -29,6 +29,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -37,6 +38,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.AnnotatedString
@@ -47,14 +51,14 @@ import androidx.compose.ui.unit.sp
 
 enum class Screen { HOME, LEARN, REVIEW, GRAMMAR, DICTIONARY }
 
-private data class Tab(val screen: Screen, val label: String, val filled: ImageVector, val outlined: ImageVector)
+private data class Tab(val screen: Screen, val labelRes: Int, val filled: ImageVector, val outlined: ImageVector)
 
 private val tabs = listOf(
-    Tab(Screen.HOME, "Home", Icons.Filled.Home, Icons.Outlined.Home),
-    Tab(Screen.LEARN, "Learn", Icons.Filled.MenuBook, Icons.Outlined.MenuBook),
-    Tab(Screen.REVIEW, "Review", Icons.Filled.Quiz, Icons.Outlined.Quiz),
-    Tab(Screen.GRAMMAR, "Grammar", Icons.Filled.Translate, Icons.Outlined.Translate),
-    Tab(Screen.DICTIONARY, "Words", Icons.Filled.Search, Icons.Outlined.Search)
+    Tab(Screen.HOME, R.string.tab_home, Icons.Filled.Home, Icons.Outlined.Home),
+    Tab(Screen.LEARN, R.string.tab_learn, Icons.Filled.MenuBook, Icons.Outlined.MenuBook),
+    Tab(Screen.REVIEW, R.string.tab_review, Icons.Filled.Quiz, Icons.Outlined.Quiz),
+    Tab(Screen.GRAMMAR, R.string.tab_grammar, Icons.Filled.Translate, Icons.Outlined.Translate),
+    Tab(Screen.DICTIONARY, R.string.tab_words, Icons.Filled.Search, Icons.Outlined.Search)
 )
 
 class MainActivity : ComponentActivity() {
@@ -79,6 +83,10 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             KotobaTheme {
+                CompositionLocalProvider(
+                    LocalLayoutDirection provides
+                        if (store.nativeLang == "ar") LayoutDirection.Rtl else LayoutDirection.Ltr
+                ) {
                 Gloss.ensure(store.nativeLang)
                 Gloss.ensureTarget(store.target)
                 var screen by remember { mutableStateOf(Screen.HOME) }
@@ -117,12 +125,12 @@ class MainActivity : ComponentActivity() {
                                         icon = {
                                             Icon(
                                                 imageVector = if (screen == tab.screen) tab.filled else tab.outlined,
-                                                contentDescription = tab.label
+                                                contentDescription = ctx.getString(tab.labelRes)
                                             )
                                         },
                                         label = {
                                             Text(
-                                                tab.label,
+                                                stringResource(tab.labelRes),
                                                 fontSize = 11.sp,
                                                 fontWeight = if (screen == tab.screen) FontWeight.Bold else FontWeight.Normal,
                                                 maxLines = 1,
@@ -236,6 +244,7 @@ class MainActivity : ComponentActivity() {
                             updateInfo = null
                         }
                     )
+                }
                 }
             }
         }
