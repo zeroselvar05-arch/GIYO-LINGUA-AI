@@ -17,7 +17,7 @@
     <string name="tab_words">Words</string>
     <string name="home_ai_ready">AI Ready</string>
     <string name="home_get_ai">Get AI</string>
-    <string name="home_profile_languages">Profile & Languages</string>
+    <string name="home_profile_languages">Profile &amp; Languages</string>
     <string name="home_best_streak">Best: %1$d days · %2$d words in SRS</string>
     <string name="home_daily_goal">Today's goal</string>
     <string name="home_offline_ai_title">Unlock Offline AI (138–230 MB, 1-time)</string>
