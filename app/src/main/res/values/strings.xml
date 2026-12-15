@@ -3,9 +3,9 @@
     <string name="onboarding_native_title">What is your native language?</string>
     <string name="onboarding_target_title">What do you want to learn?</string>
     <string name="onboarding_explanation">GIYO teaches you with explanations in YOUR language.</string>
-    <string name="onboarding_fallback">If yours isn't listed yet, English works as a fallback.</string>
+    <string name="onboarding_fallback">If yours isn\'t listed yet, English works as a fallback.</string>
     <string name="onboarding_same_language">Learning and native language are the same — pick a different one to study if you can.</string>
-    <string name="onboarding_target_explanation">You'll study %1$s with %2$s explanations.</string>
+    <string name="onboarding_target_explanation">You\'ll study %1$s with %2$s explanations.</string>
     <string name="action_next">Next</string>
     <string name="action_start_learning">Start learning</string>
     <string name="action_skip">Skip</string>
@@ -19,7 +19,7 @@
     <string name="home_get_ai">Get AI</string>
     <string name="home_profile_languages">Profile &amp; Languages</string>
     <string name="home_best_streak">Best: %1$d days · %2$d words in SRS</string>
-    <string name="home_daily_goal">Today's goal</string>
+    <string name="home_daily_goal">Today\'s goal</string>
     <string name="home_offline_ai_title">Unlock Offline AI (138–230 MB, 1-time)</string>
     <string name="home_offline_ai_body">Download a small model inside the app — no API keys. It can generate examples, quizzes and tutor chat.</string>
     <string name="home_practice_studio">Practice Studio</string>
@@ -67,7 +67,7 @@
     <string name="review_card_count">Card %1$d of %2$d</string>
     <string name="review_see_examples">✨ See examples</string>
     <string name="review_listen">🔊 Listen…</string>
-    <string name="review_meaning_prompt">What does it mean? Reveal the answer when you're ready.</string>
+    <string name="review_meaning_prompt">What does it mean? Reveal the answer when you\'re ready.</string>
     <string name="review_hear_again">Hear again</string>
     <string name="review_reveal">Reveal answer</string>
     <string name="review_memory_rating">How well did you remember it?</string>
@@ -76,7 +76,7 @@
     <string name="review_good">Good</string>
     <string name="review_easy">Easy</string>
     <string name="grammar_title">Grammar</string>
-    <string name="grammar_description">Learn useful patterns. Search for a topic such as 'would' or 'have'.</string>
+    <string name="grammar_description">Learn useful patterns. Search for a topic such as \'would\' or \'have\'.</string>
     <string name="grammar_search">Search grammar — e.g. would, have, prepositions…</string>
     <string name="action_clear">Clear</string>
     <string name="grammar_searching">Searching %1$s</string>
