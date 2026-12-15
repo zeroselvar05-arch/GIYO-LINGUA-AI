@@ -40,10 +40,10 @@
     <string name="learn_title">Learn</string>
     <string name="learn_description">Build vocabulary by topic, scripts, real dialogues, or custom AI lessons.</string>
     <string name="learn_custom_ai_title">Create Custom AI Topic Lesson</string>
-    <string name="learn_custom_ai_body">Type any situation (cafe, airport, interview) and AI generates fresh words & quiz!</string>
+    <string name="learn_custom_ai_body">Type any situation (cafe, airport, interview) and AI generates fresh words &amp; quiz!</string>
     <string name="learn_search">Search lessons, topics, roleplays…</string>
     <string name="learn_lessons">Lessons</string>
-    <string name="learn_kana">Hiragana & Katakana</string>
+    <string name="learn_kana">Hiragana &amp; Katakana</string>
     <string name="learn_kanji">Kanji (N5)</string>
     <string name="learn_alphabet">English Alphabet</string>
     <string name="learn_start_kana">Start kana →</string>
