@@ -12,9 +12,8 @@ import java.security.MessageDigest
  * files/content-packs/{packId}/{packVersion}/manifest.json
  * files/content-packs/{packId}/{packVersion}/{payloadFile}
  *
- * This class deliberately does not download, install, activate, or delete packs.
- * A future installer must stage to a temporary directory and only publish the
- * directory after this verifier accepts it.
+ * This registry only discovers and verifies packs. The separate local installer
+ * stages a pack and publishes it only after this verifier accepts it.
  */
 object ContentPackRegistry {
     private val packIdPattern = Regex("^[a-z0-9]+([.-][a-z0-9]+)*$")
@@ -46,6 +45,9 @@ object ContentPackRegistry {
     fun isValidPackId(value: String): Boolean = packIdPattern.matches(value)
 
     fun isValidVersion(value: String): Boolean = versionPattern.matches(value)
+
+    fun isValidPayloadFileName(value: String): Boolean =
+        fileNamePattern.matches(value) && value != "manifest.json"
 
     fun isValidSha256(value: String): Boolean =
         value.length == 64 && value.all { it in '0'..'9' || it in 'a'..'f' || it in 'A'..'F' }
@@ -81,7 +83,7 @@ object ContentPackRegistry {
         return ScanResult(accepted, rejected)
     }
 
-    private fun verifyDirectory(
+    internal fun verifyDirectory(
         rootCanonical: File,
         packDirectory: File,
         versionDirectory: File
@@ -145,7 +147,7 @@ object ContentPackRegistry {
         val payload = manifest.optJSONObject("payload")
             ?: throw IllegalArgumentException("Missing payload metadata.")
         val payloadName = payload.optString("fileName")
-        require(fileNamePattern.matches(payloadName) && payloadName != "manifest.json") {
+        require(isValidPayloadFileName(payloadName)) {
             "Invalid payload file name."
         }
         val format = payload.optString("format")

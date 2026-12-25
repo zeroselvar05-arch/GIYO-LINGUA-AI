@@ -24,6 +24,15 @@ class ContentPackRegistryTest {
     }
 
     @Test
+    fun acceptsOnlySafePayloadFileNames() {
+        assertTrue(ContentPackRegistry.isValidPayloadFileName("words.tsv"))
+        assertTrue(ContentPackRegistry.isValidPayloadFileName("pack-v2.jsonl"))
+        assertFalse(ContentPackRegistry.isValidPayloadFileName("../outside.tsv"))
+        assertFalse(ContentPackRegistry.isValidPayloadFileName("manifest.json"))
+        assertFalse(ContentPackRegistry.isValidPayloadFileName("nested/file.tsv"))
+    }
+
+    @Test
     fun validatesSha256Shape() {
         assertTrue(ContentPackRegistry.isValidSha256("a".repeat(64)))
         assertTrue(ContentPackRegistry.isValidSha256("0123456789abcdef".repeat(4)))
