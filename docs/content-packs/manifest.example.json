@@ -29,6 +29,10 @@
     "compressedSizeBytes": 0,
     "uncompressedSizeBytes": 0
   },
+  "payload": {
+    "fileName": "content.jsonl",
+    "format": "jsonl"
+  },
   "integrity": {
     "algorithm": "SHA-256",
     "checksum": "0000000000000000000000000000000000000000000000000000000000000000"
