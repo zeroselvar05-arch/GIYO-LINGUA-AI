@@ -76,3 +76,24 @@ Do not normalize or combine third-party records until their license terms and at
 - No runtime loader changes before schema and source mappings are tested.
 - No claim that a legal audit is complete.
 - No claim that an Android build has passed unless a workflow result proves it.
+
+
+## Implemented registry foundation (2026-12-25)
+
+`app/src/main/java/com/nexo/kotoba/ContentPackRegistry.kt` now provides read-only discovery and verification for packs staged in app-private storage:
+
+`files/content-packs/{packId}/{packVersion}/manifest.json`  
+`files/content-packs/{packId}/{packVersion}/{payloadFile}`
+
+The registry:
+- rejects unsupported manifest schema versions and mismatched folder/manifest IDs;
+- validates safe pack IDs, semantic versions, payload names, and supported payload formats;
+- rejects packs unless redistribution status is explicitly `approved`;
+- requires source metadata, license evidence, attribution, offline availability, and a passed content-quality status;
+- prevents payload path traversal outside the version directory;
+- calculates SHA-256 from the actual payload and compares it with the manifest;
+- returns accepted packs separately from rejected packs with a reason.
+
+This is intentionally a **read-only verifier**, not an installer or downloader. Existing bundled assets and screens are unchanged. No pack is currently installed or activated by this class. The example manifest remains blocked and must be rejected by design.
+
+Unit tests cover pack-ID, semantic-version, and checksum format guards. CI now runs `testDebugUnitTest` before `assembleDebug`.
