@@ -94,6 +94,21 @@ The registry:
 - calculates SHA-256 from the actual payload and compares it with the manifest;
 - returns accepted packs separately from rejected packs with a reason.
 
-This is intentionally a **read-only verifier**, not an installer or downloader. Existing bundled assets and screens are unchanged. No pack is currently installed or activated by this class. The example manifest remains blocked and must be rejected by design.
+This registry is intentionally a **read-only verifier**. The separate local installer now handles verified local-directory installation; no downloader, activation, or UI is wired yet. Existing bundled assets and screens remain unchanged. The example manifest remains blocked and must be rejected by design.
 
 Unit tests cover pack-ID, semantic-version, and checksum format guards. CI now runs `testDebugUnitTest` before `assembleDebug`.
+
+
+## Implemented local installer foundation (2026-12-25)
+
+`ContentPackInstaller.install(context, sourceDirectory)` accepts a local directory containing a manifest and its one declared payload. It copies only those two files into a uniquely named app-private staging directory, runs the same registry verifier (including redistribution approval, quality status, and SHA-256), and publishes the verified version with a same-filesystem atomic move.
+
+Safety properties:
+- The source manifest and payload must be direct children of the selected source directory; symlink/path escapes are rejected.
+- Pack ID, semantic version, and payload filename are validated before staging.
+- Only the manifest and declared payload are copied; unrelated source files are ignored.
+- The final version path must not already exist. Existing versions are never intentionally overwritten.
+- Failed installs return a rejection reason and clean up the temporary staging directory.
+- The installer performs no network access and does not activate packs or change existing bundled content.
+
+The operation is blocking and must be called from an IO dispatcher. This is an installer foundation only: there is not yet a file-picker UI, downloader, pack activation/loader, rollback UI, or full filesystem integration test suite. CI unit tests cover the payload filename guard; end-to-end installer tests remain required before exposing it to users.
