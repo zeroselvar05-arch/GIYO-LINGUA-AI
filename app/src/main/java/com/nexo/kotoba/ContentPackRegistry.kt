@@ -61,6 +61,9 @@ object ContentPackRegistry {
         val accepted = mutableListOf<InstalledPack>()
         val rejected = mutableListOf<RejectedPack>()
         val rootCanonical = root.canonicalFile
+        require(rootCanonical.parentFile == context.filesDir.canonicalFile) {
+            "Content-pack root resolves outside app-private storage."
+        }
 
         root.listFiles()?.filter { it.isDirectory }?.sortedBy { it.name }?.forEach { packDirectory ->
             packDirectory.listFiles()?.filter { it.isDirectory }?.sortedBy { it.name }?.forEach { versionDirectory ->
@@ -105,13 +108,15 @@ object ContentPackRegistry {
         val title = manifest.optString("title").trim()
         val language = manifest.optString("language").trim()
         val contentType = manifest.optString("contentType").trim()
-        require(title.isNotEmpty() && language.isNotEmpty() && contentType.isNotEmpty()) {
+        require(title.isNotEmpty() && language.matches(Regex("^[a-z]{2,3}(-[A-Z]{2})?$")) &&
+            contentType in setOf("dictionary", "vocabulary", "kanji", "grammar", "sentences", "pronunciation", "course", "mixed")) {
             "Pack title, language, and content type are required."
         }
 
         val source = manifest.optJSONObject("source")
             ?: throw IllegalArgumentException("Missing source metadata.")
-        require(listOf("name", "url", "version", "retrievedAt").all { source.optString(it).isNotBlank() }) {
+        require(listOf("name", "url", "version", "retrievedAt").all { source.optString(it).isNotBlank() } &&
+            source.optString("url").startsWith("https://")) {
             "Source name, URL, version, and retrieval date are required."
         }
 
@@ -121,12 +126,18 @@ object ContentPackRegistry {
         require(licenseId.isNotEmpty() && licenseId != "NOASSERTION") { "A verified license identifier is required." }
         require(license.optString("licenseUrl").startsWith("https://")) { "A secure license URL is required." }
         require(license.optString("attribution").isNotBlank()) { "Required attribution is missing." }
+        require(license.optString("licenseEvidence").startsWith("https://")) {
+            "Evidence for the data license is required."
+        }
         require(license.optString("redistributionStatus") == "approved") {
             "Pack is not approved for redistribution."
         }
 
         val distribution = manifest.optJSONObject("distribution")
             ?: throw IllegalArgumentException("Missing distribution metadata.")
+        require(distribution.optString("delivery") in setOf("bundled", "optional-download", "user-import")) {
+            "Unsupported pack delivery mode."
+        }
         require(distribution.optBoolean("offlineAvailable", false)) {
             "This app accepts only packs marked as available offline."
         }
@@ -139,6 +150,12 @@ object ContentPackRegistry {
         }
         val format = payload.optString("format")
         require(format in setOf("json", "jsonl", "tsv")) { "Unsupported payload format." }
+
+        val quality = manifest.optJSONObject("quality")
+            ?: throw IllegalArgumentException("Missing quality validation metadata.")
+        require(quality.optString("validationStatus") == "passed") {
+            "Pack content quality checks have not passed."
+        }
 
         val integrity = manifest.optJSONObject("integrity")
             ?: throw IllegalArgumentException("Missing integrity metadata.")
