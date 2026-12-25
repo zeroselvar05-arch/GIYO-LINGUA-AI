@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://giyo-lingua-ai.example/schemas/content-pack-manifest.schema.json",
+  "title": "GIYO Content Pack Manifest",
+  "description": "Provenance, licensing, integrity and compatibility metadata for independently distributable learning-content packs.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "packId", "packVersion", "title", "language", "contentType", "source", "license", "distribution", "integrity"],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "packId": { "type": "string", "pattern": "^[a-z0-9]+([.-][a-z0-9]+)*$" },
+    "packVersion": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "title": { "type": "string", "minLength": 1 },
+    "description": { "type": "string" },
+    "language": { "type": "string", "pattern": "^[a-z]{2,3}(-[A-Z]{2})?$" },
+    "contentType": { "enum": ["dictionary", "vocabulary", "kanji", "grammar", "sentences", "pronunciation", "course", "mixed"] },
+    "minimumAppVersion": { "type": "string" },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "url", "version", "retrievedAt"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "format": "uri" },
+        "version": { "type": "string", "minLength": 1 },
+        "commit": { "type": "string" },
+        "retrievedAt": { "type": "string", "format": "date" },
+        "modifications": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "license": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["spdxId", "licenseUrl", "attribution", "redistributionStatus"],
+      "properties": {
+        "spdxId": { "type": "string", "minLength": 1 },
+        "licenseUrl": { "type": "string", "format": "uri" },
+        "attribution": { "type": "string", "minLength": 1 },
+        "shareAlike": { "type": "boolean" },
+        "redistributionStatus": { "enum": ["approved", "conditional", "blocked", "review-required"] },
+        "restrictions": { "type": "array", "items": { "type": "string" } },
+        "licenseEvidence": { "type": "string", "format": "uri" }
+      }
+    },
+    "distribution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["delivery", "offlineAvailable"],
+      "properties": {
+        "delivery": { "enum": ["bundled", "optional-download", "user-import"] },
+        "offlineAvailable": { "type": "boolean" },
+        "compressedSizeBytes": { "type": "integer", "minimum": 0 },
+        "uncompressedSizeBytes": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "integrity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["algorithm", "checksum"],
+      "properties": {
+        "algorithm": { "const": "SHA-256" },
+        "checksum": { "type": "string", "pattern": "^[a-fA-F0-9]{64}$" }
+      }
+    },
+    "quality": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "recordCount": { "type": "integer", "minimum": 0 },
+        "duplicateCount": { "type": "integer", "minimum": 0 },
+        "validationStatus": { "enum": ["not-run", "passed", "warnings", "failed"] },
+        "validationNotes": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}
