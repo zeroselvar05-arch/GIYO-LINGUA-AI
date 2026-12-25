@@ -47,7 +47,10 @@ object ContentPackRegistry {
 
     fun isValidVersion(value: String): Boolean = versionPattern.matches(value)
 
-    fun isValidPayloadFileName(value: String): Boolean =\n        fileNamePattern.matches(value) && value != "manifest.json"\n\n    fun isValidSha256(value: String): Boolean =
+    fun isValidPayloadFileName(value: String): Boolean =
+        fileNamePattern.matches(value) && value != "manifest.json"
+
+    fun isValidSha256(value: String): Boolean =
         value.length == 64 && value.all { it in '0'..'9' || it in 'a'..'f' || it in 'A'..'F' }
 
     /** Scan app-private pack storage; invalid or unapproved packs are never returned as usable. */
