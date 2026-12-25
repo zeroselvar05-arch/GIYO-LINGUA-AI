@@ -1,0 +1,329 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://giyo-lingua-ai.example/schemas/content-record.schema.json",
+  "title": "GIYO Canonical Content Record",
+  "description": "Typed, stable-ID records for offline learning packs. Pack-level provenance and licensing remain in manifest.json.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/vocabulary"
+    },
+    {
+      "$ref": "#/$defs/kanji"
+    },
+    {
+      "$ref": "#/$defs/grammar"
+    },
+    {
+      "$ref": "#/$defs/sentence"
+    },
+    {
+      "$ref": "#/$defs/dictionary"
+    }
+  ],
+  "$defs": {
+    "base": {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "language"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{1,127}$"
+        },
+        "type": {
+          "type": "string"
+        },
+        "language": {
+          "type": "string",
+          "pattern": "^[a-z]{2,3}(-[A-Z]{2})?$"
+        },
+        "level": {
+          "type": "string",
+          "pattern": "^(A1|A2|B1|B2|C1|C2|N[1-5]|beginner|intermediate|advanced)$"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "sourceEntryId": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "example": {
+      "type": "object",
+      "required": [
+        "text"
+      ],
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reading": {
+          "type": "string"
+        },
+        "translation": {
+          "type": "string"
+        },
+        "translationLanguage": {
+          "type": "string",
+          "pattern": "^[a-z]{2,3}(-[A-Z]{2})?$"
+        },
+        "audioAssetId": {
+          "type": "string"
+        }
+      }
+    },
+    "vocabulary": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "term",
+            "meaning"
+          ],
+          "properties": {
+            "type": {
+              "const": "vocabulary"
+            },
+            "term": {
+              "type": "string",
+              "minLength": 1
+            },
+            "reading": {
+              "type": "string"
+            },
+            "romanization": {
+              "type": "string"
+            },
+            "meaning": {
+              "type": "string",
+              "minLength": 1
+            },
+            "partOfSpeech": {
+              "type": "string"
+            },
+            "examples": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/example"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "kanji": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "character"
+          ],
+          "properties": {
+            "type": {
+              "const": "kanji"
+            },
+            "character": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2
+            },
+            "meanings": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1
+            },
+            "onReadings": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "kunReadings": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "grade": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 12
+            },
+            "jlptLevel": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5
+            },
+            "strokeCount": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        }
+      ]
+    },
+    "grammar": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "pattern",
+            "explanation"
+          ],
+          "properties": {
+            "type": {
+              "const": "grammar"
+            },
+            "pattern": {
+              "type": "string",
+              "minLength": 1
+            },
+            "explanation": {
+              "type": "string",
+              "minLength": 1
+            },
+            "formation": {
+              "type": "string"
+            },
+            "prerequisiteIds": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "uniqueItems": true
+            },
+            "examples": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/example"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "sentence": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "text"
+          ],
+          "properties": {
+            "type": {
+              "const": "sentence"
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1
+            },
+            "reading": {
+              "type": "string"
+            },
+            "translation": {
+              "type": "string"
+            },
+            "translationLanguage": {
+              "type": "string",
+              "pattern": "^[a-z]{2,3}(-[A-Z]{2})?$"
+            },
+            "difficulty": {
+              "type": "string"
+            },
+            "audioAssetId": {
+              "type": "string"
+            }
+          }
+        }
+      ]
+    },
+    "dictionary": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "headword",
+            "senses"
+          ],
+          "properties": {
+            "type": {
+              "const": "dictionary"
+            },
+            "headword": {
+              "type": "string",
+              "minLength": 1
+            },
+            "reading": {
+              "type": "string"
+            },
+            "partOfSpeech": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "senses": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "gloss"
+                ],
+                "properties": {
+                  "gloss": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "language": {
+                    "type": "string"
+                  },
+                  "tags": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
