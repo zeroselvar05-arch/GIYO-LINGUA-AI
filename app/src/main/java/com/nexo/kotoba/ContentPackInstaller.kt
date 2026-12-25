@@ -73,10 +73,11 @@ object ContentPackInstaller {
                 "This pack version is already installed; existing versions are never overwritten."
             }
 
-            stagingRoot = File(filesRoot, ".giyo-pack-stage-${UUID.randomUUID()}")
-            require(stagingRoot.mkdir()) { "Could not create a private staging directory." }
+            val stageRoot = File(filesRoot, ".giyo-pack-stage-${UUID.randomUUID()}")
+            stagingRoot = stageRoot
+            require(stageRoot.mkdir()) { "Could not create a private staging directory." }
 
-            val stagedPack = File(stagingRoot, packId)
+            val stagedPack = File(stageRoot, packId)
             require(stagedPack.mkdir()) { "Could not create staged pack directory." }
             val stagedVersion = File(stagedPack, version)
             require(stagedVersion.mkdir()) { "Could not create staged version directory." }
@@ -88,8 +89,8 @@ object ContentPackInstaller {
                 sourcePayload.inputStream().buffered().use { it.copyTo(output) }
             }
 
-            val verified = ContentPackRegistry.verifyDirectory(
-                stagingRoot.canonicalFile,
+            ContentPackRegistry.verifyDirectory(
+                stageRoot.canonicalFile,
                 stagedPack,
                 stagedVersion
             )
