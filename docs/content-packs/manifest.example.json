@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "1.0.0",
+  "packId": "sample-ja-en-dictionary",
+  "packVersion": "0.1.0",
+  "title": "Sample Japanese-English Dictionary",
+  "description": "Template only. Replace every placeholder with verified release metadata before use.",
+  "language": "ja",
+  "contentType": "dictionary",
+  "minimumAppVersion": "2.0.2",
+  "source": {
+    "name": "Unverified sample source",
+    "url": "https://example.org/source",
+    "version": "UNVERIFIED",
+    "retrievedAt": "2026-12-25",
+    "modifications": []
+  },
+  "license": {
+    "spdxId": "NOASSERTION",
+    "licenseUrl": "https://example.org/license",
+    "attribution": "REPLACE WITH EXACT REQUIRED ATTRIBUTION",
+    "shareAlike": false,
+    "redistributionStatus": "blocked",
+    "restrictions": ["Template placeholder; not approved for redistribution."],
+    "licenseEvidence": "https://example.org/license"
+  },
+  "distribution": {
+    "delivery": "optional-download",
+    "offlineAvailable": true,
+    "compressedSizeBytes": 0,
+    "uncompressedSizeBytes": 0
+  },
+  "integrity": {
+    "algorithm": "SHA-256",
+    "checksum": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "quality": {
+    "recordCount": 0,
+    "duplicateCount": 0,
+    "validationStatus": "not-run",
+    "validationNotes": ["Example only; do not ship."]
+  }
+}
