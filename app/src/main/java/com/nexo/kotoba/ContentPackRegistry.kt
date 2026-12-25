@@ -12,9 +12,8 @@ import java.security.MessageDigest
  * files/content-packs/{packId}/{packVersion}/manifest.json
  * files/content-packs/{packId}/{packVersion}/{payloadFile}
  *
- * This class deliberately does not download, install, activate, or delete packs.
- * A future installer must stage to a temporary directory and only publish the
- * directory after this verifier accepts it.
+ * This registry only discovers and verifies packs. The separate local installer
+ * stages a pack and publishes it only after this verifier accepts it.
  */
 object ContentPackRegistry {
     private val packIdPattern = Regex("^[a-z0-9]+([.-][a-z0-9]+)*$")
