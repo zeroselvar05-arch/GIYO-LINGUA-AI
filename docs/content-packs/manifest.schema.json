@@ -5,7 +5,7 @@
   "description": "Provenance, licensing, integrity and compatibility metadata for independently distributable learning-content packs.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schemaVersion", "packId", "packVersion", "title", "language", "contentType", "source", "license", "distribution", "integrity"],
+  "required": ["schemaVersion", "packId", "packVersion", "title", "language", "contentType", "source", "license", "distribution", "payload", "integrity"],
   "properties": {
     "schemaVersion": { "const": "1.0.0" },
     "packId": { "type": "string", "pattern": "^[a-z0-9]+([.-][a-z0-9]+)*$" },
@@ -51,6 +51,15 @@
         "offlineAvailable": { "type": "boolean" },
         "compressedSizeBytes": { "type": "integer", "minimum": 0 },
         "uncompressedSizeBytes": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fileName", "format"],
+      "properties": {
+        "fileName": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$" },
+        "format": { "enum": ["json", "jsonl", "tsv"] }
       }
     },
     "integrity": {
