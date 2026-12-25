@@ -147,3 +147,29 @@ A resource is not approved for production until its record contains:
 - Build/device benchmarks: **not yet run**.
 
 This register is an evidence-backed starting point for engineering work. It is not a legal opinion, and it does not claim that any unreviewed binary is safe to redistribute.
+
+
+## 9. Additional findings — tutor runtime and content authoring
+
+### On-device tutor runtime
+
+- [LiteRT-LM](https://github.com/google-ai-edge/LiteRT-LM) now has a stable Kotlin API for Android and is described by Google as a production-ready on-device LLM runtime. It supports CPU/GPU/NPU backends and several model families. This is a stronger current candidate than the older experimental MediaPipe LLM Inference API.
+- **Do not choose a model from flagship-device benchmarks alone.** Google's published Gemma-4-E2B example is 2.58 GB and benchmarked on newer flagship hardware. That is not an appropriate default for GIYO's lower-memory target phones. The runtime can be evaluated, but model selection must be based on quantized size, peak RAM, cold-start time, token speed, heat and battery on an actual supported device.
+- [llama.cpp](https://github.com/ggml-org/llama.cpp) remains a useful alternative because it supports quantized GGUF models and Android paths. Compare it with LiteRT-LM using the same model/task/device before committing.
+- **Decision:** add an AI runtime interface only after the core app and content packs are stable. Keep the AI tutor optional, user-triggered, and replaceable; never bind curriculum correctness to free-form LLM output.
+
+### Speech synthesis models
+
+The [sherpa-onnx TTS catalogue](https://k2-fsa.github.io/sherpa/onnx/tts/all/) lists English and Japanese model families, and the [pretrained model index](https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/index.html) includes concrete voice options and Kotlin/Java integration paths. This makes sherpa-onnx more than an ASR fallback: it is a possible offline speech layer. However, each voice/model card must be checked individually for redistribution, commercial-use and attribution terms. The existing Android TextToSpeech path should remain the baseline fallback.
+
+### Content authoring and interoperability
+
+- [H5P](https://h5p.org/) provides reusable interactive activity types such as quizzes, interactive presentations and video questions. H5P states that much of its code is MIT-licensed, while some PHP-library code has GPL requirements; **content licences are separate from code licences**. H5P is better treated as an optional authoring/prototyping reference than embedded directly into the native Android app.
+- [1EdTech QTI 3.0](https://www.1edtech.org/standards/qti/index) is a standard for exchanging assessment items, tests and results between authoring tools and learning systems. It supports more portable assessment banks and richer interaction types.
+- **GIYO decision:** use a small, versioned, native JSON content schema as the canonical runtime format (lessons, prompts, answer keys, hints, media references, rubrics and source/licence metadata). Add import/export adapters for QTI where practical. This avoids coupling the Android runtime to H5P or a hosted LMS while preserving future interoperability.
+
+### Learning outcomes framework
+
+- The [Council of Europe CEFR Companion Volume (2020)](https://rm.coe.int/common-european-framework-of-reference-for-languages-learning-teaching/16809ea0d4) is the main reference for communicative outcomes. Its descriptor scales cover reception, production, interaction, mediation, vocabulary range, grammatical accuracy, phonological control, fluency and pragmatic competence.
+- Use CEFR as an outcome/assessment framework for English, not as a claim that CEFR vocabulary lists alone form a complete course. For Japanese, map JLPT-aligned vocabulary/grammar to practical communicative tasks rather than treating JLPT levels as a full speaking/listening curriculum.
+- Do not reproduce large portions of copyrighted framework text or third-party coursebooks. Write original GIYO explanations, tasks, dialogues and assessment prompts, and retain source citations for reference datasets.
